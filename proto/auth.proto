@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package chat.auth.v1;
+
+option go_package = "github.com/IvanOplesnin/GRPCGOLANG.git/gen/authv1;authv1";
+
+service AuthService {
+  rpc Register(RegisterRequest) returns (AuthResponse);
+  rpc Login(LoginRequest) returns (AuthResponse);
+}
+
+message RegisterRequest {
+  string login = 1;     
+  string password = 2;  
+}
+
+message LoginRequest {
+  string login = 1;     
+  string password = 2;  
+}
+
+message AuthResponse {
+  string access_token = 1;
+}
